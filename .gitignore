@@ -13,3 +13,6 @@ node_modules/
 Thumbs.db
 .vscode/
 .idea/
+
+# Private working notes, kept on this computer only
+docs/superpowers/
