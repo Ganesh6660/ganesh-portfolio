@@ -99,12 +99,15 @@ add_action( 'wp_head', function () {
 	if ( ! $front && ! is_singular() ) {
 		return;
 	}
-	$title = $front ? gl_get( 'hero_title' ) : get_the_title();
+	$title = $front ? wp_get_document_title() : get_the_title();
 	$text  = $front ? gl_get( 'seo_text' ) : wp_strip_all_tags( get_the_excerpt( get_queried_object_id() ) );
 	$url   = $front ? home_url( '/' ) : get_permalink();
 	$image = ! $front && has_post_thumbnail() ? get_the_post_thumbnail_url( null, 'large' ) : get_template_directory_uri() . '/assets/share.jpg';
 	if ( $text ) {
 		printf( '<meta name="description" content="%s">' . "\n", esc_attr( $text ) );
+	}
+	if ( $front && ! is_singular() ) {
+		printf( '<link rel="canonical" href="%s">' . "\n", esc_url( $url ) );
 	}
 	$tags = array(
 		'og:type'        => $front ? 'website' : 'article',
@@ -112,8 +115,14 @@ add_action( 'wp_head', function () {
 		'og:description' => $text,
 		'og:url'         => $url,
 		'og:image'       => $image,
+		'og:site_name'   => get_bloginfo( 'name' ),
 	);
-	foreach ( $tags as $name => $value ) {
+	if ( false !== strpos( $image, '/assets/share.jpg' ) ) {
+		$tags['og:image:width']  = '1200';
+		$tags['og:image:height'] = '630';
+		$tags['og:image:alt']    = sprintf( /* translators: %s: name */ __( '%s, a portrait made of letters', 'ganesh-letters' ), gl_get( 'hero_title' ) );
+	}
+	foreach ( array_filter( $tags ) as $name => $value ) {
 		printf( '<meta property="%s" content="%s">' . "\n", esc_attr( $name ), esc_attr( $value ) );
 	}
 	echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
