@@ -1,0 +1,15 @@
+# Built theme zip: attach it to a GitHub release instead
+ganesh-letters.zip
+*.zip
+
+# Local tooling and scratch
+.superpowers/
+.claude/settings.local.json
+node_modules/
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

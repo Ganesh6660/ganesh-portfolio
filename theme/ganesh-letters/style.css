@@ -1,0 +1,38 @@
+/*
+Theme Name: Ganesh Letters
+Theme URI: https://github.com/Ganesh6660/ganesh-portfolio
+Author: Ganesh Pattanshetti
+Author URI: https://ganesh.pattanshetti.com
+Description: A one-page portfolio made of letters. A photo turns into letters, then the same letters rebuild into each section as the page scrolls from black to sunrise yellow. Every text, the photo and the colours are edited in Appearance > Customize > Portfolio.
+Version: 1.5.1
+Requires at least: 6.4
+Tested up to: 7.2
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: ganesh-letters
+*/
+
+/* ---------- Fonts: Anek and Noto (SIL Open Font License), served from this theme ---------- */
+@font-face{font-family:'Anek Latin';src:url(assets/fonts/anek-latin.woff2) format('woff2');font-weight:100 800;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:'Anek Devanagari';src:url(assets/fonts/letters-devanagari.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0900-097F}
+@font-face{font-family:'Anek Kannada';src:url(assets/fonts/letters-kannada.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0C80-0CFF}
+@font-face{font-family:'Anek Tamil';src:url(assets/fonts/letters-tamil.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0B80-0BFF}
+@font-face{font-family:'Anek Bangla';src:url(assets/fonts/letters-bangla.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0980-09FF}
+@font-face{font-family:'Anek Telugu';src:url(assets/fonts/letters-telugu.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0C00-0C7F}
+
+/* The two large Hindi drawings (अ and the closing word) */
+@font-face{font-family:'Noto Devanagari';src:url(assets/fonts/noto-devanagari.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0900-097F}
+
+/* ---------- Base: shared by every page ---------- */
+:root{--night:#000;--orange:#ff5c00;--yellow:#ffd900;--paper:#fff6e0;--ink:var(--paper);--head:var(--yellow);--pad:clamp(20px,3.2vw,52px);color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Anek Latin',system-ui,sans-serif;color:var(--ink);font-size:18px;line-height:1.45}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+h1,h2{color:var(--head);font-weight:700;font-stretch:75%;letter-spacing:-.025em;line-height:.84;text-wrap:balance;padding-bottom:.06em}
+a,button{color:inherit;font:inherit}
+img{max-width:100%;height:auto}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.skip{position:absolute;left:-999px;z-index:9}
+.skip:focus{left:12px;top:12px;background:var(--yellow);color:#000;padding:10px 14px}

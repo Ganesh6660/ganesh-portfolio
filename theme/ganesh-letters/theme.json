@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"layout": { "contentSize": "35em", "wideSize": "1180px" },
+		"color": {
+			"palette": [
+				{ "slug": "black", "name": "Black", "color": "#000000" },
+				{ "slug": "orange", "name": "Orange", "color": "#ff5c00" },
+				{ "slug": "yellow", "name": "Yellow", "color": "#ffd900" },
+				{ "slug": "paper", "name": "Warm white", "color": "#fff6e0" }
+			]
+		}
+	}
+}
